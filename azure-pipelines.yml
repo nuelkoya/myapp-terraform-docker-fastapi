@@ -38,6 +38,7 @@ stages:
         tags: |
           $(tag)
 
+
 - stage: Deploy
   displayName: Deploy to Azure App Service
   dependsOn: Build
@@ -46,11 +47,28 @@ stages:
   jobs:
   - job: Deploy
     displayName: Deploy FastAPI container
-
     pool:
       vmImage: $(vmImageName)
 
     steps:
+
+    - task: AzureCLI@2
+      displayName: Verify App Service
+      inputs:
+        azureSubscription: 'azure-service-connection'
+        scriptType: bash
+        scriptLocation: inlineScript
+        inlineScript: |
+          echo "Subscription:"
+          az account show --query "{name:name,id:id}" -o table
+
+          echo "App Service:"
+          az webapp show \
+            --name myapp-fastapi-123 \
+            --resource-group example-group \
+            --query "{name:name,resourceGroup:resourceGroup,state:state}" \
+            -o table
+
     - task: AzureWebAppContainer@1
       displayName: Deploy FastAPI container
       inputs:
