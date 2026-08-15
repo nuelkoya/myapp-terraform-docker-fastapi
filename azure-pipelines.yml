@@ -37,3 +37,23 @@ stages:
         containerRegistry: $(dockerRegistryServiceConnection)
         tags: |
           $(tag)
+
+- stage: Deploy
+  displayName: Deploy to Azure App Service
+  dependsOn: Build
+  condition: succeeded()
+
+  jobs:
+  - job: Deploy
+    displayName: Deploy FastAPI container
+
+    pool:
+      vmImage: $(vmImageName)
+
+    steps:
+    - task: AzureWebAppContainer@1
+      displayName: Deploy FastAPI container
+      inputs:
+        azureSubscription: 'azure-service-connection'
+        appName: 'myapp-fastapi-123'
+        containers: 'testcontainer211.azurecr.io/myapp:$(tag)'
