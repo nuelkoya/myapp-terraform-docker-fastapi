@@ -5,7 +5,7 @@ app = FastAPI()
 
 @app.get("/")
 def root():
-    return {"message": "Hello from FastAPI"}
+    return {"message": "Hello from FastAPI - New version"}
 
 
 @app.get("/health")
