@@ -43,20 +43,35 @@ stages:
       inputs:
         terraformVersion: 'latest'
 
-    - script: |
-        terraform init
+    - task: AzureCLI@2
       displayName: Terraform Init
-      workingDirectory: $(Build.SourcesDirectory)/Terraform
+      inputs:
+        azureSubscription: $(azureServiceConnection)
+        scriptType: bash
+        scriptLocation: inlineScript
+        workingDirectory: $(Build.SourcesDirectory)/Terraform
+        inlineScript: |
+          terraform init
 
-    - script: |
-        terraform plan -out=tfplan
+    - task: AzureCLI@2
       displayName: Terraform Plan
-      workingDirectory: $(Build.SourcesDirectory)/Terraform
+      inputs:
+        azureSubscription: $(azureServiceConnection)
+        scriptType: bash
+        scriptLocation: inlineScript
+        workingDirectory: $(Build.SourcesDirectory)/Terraform
+        inlineScript: |
+          terraform plan -out=tfplan
 
-    - script: |
-        terraform apply -auto-approve tfplan
+    - task: AzureCLI@2
       displayName: Terraform Apply
-      workingDirectory: $(Build.SourcesDirectory)/Terraform
+      inputs:
+        azureSubscription: $(azureServiceConnection)
+        scriptType: bash
+        scriptLocation: inlineScript
+        workingDirectory: $(Build.SourcesDirectory)/Terraform
+        inlineScript: |
+          terraform apply -auto-approve tfplan
 
     # Get Terraform outputs
     - script: |
