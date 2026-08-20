@@ -60,7 +60,9 @@ resource "azurerm_linux_web_app" "main" {
       docker_image_name   = "myapp:initial"
       docker_registry_url = "https://${azurerm_container_registry.acr.login_server}"
     }
+    container_registry_use_managed_identity = true
   }
+
 }
 
 resource "azurerm_role_assignment" "acr_pull" {
