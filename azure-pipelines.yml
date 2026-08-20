@@ -74,22 +74,27 @@ stages:
           terraform apply -auto-approve tfplan
 
     # Get Terraform outputs
-    - script: |
-        APP_NAME=$(terraform output -raw app_name)
-        ACR_NAME=$(terraform output -raw acr_name)
-        ACR_LOGIN_SERVER=$(terraform output -raw acr_login_server)
-
-        echo "App Service: $APP_NAME"
-        echo "ACR: $ACR_NAME"
-        echo "ACR Login Server: $ACR_LOGIN_SERVER"
-
-        echo "##vso[task.setvariable variable=appName;isOutput=true]$APP_NAME"
-        echo "##vso[task.setvariable variable=acrName;isOutput=true]$ACR_NAME"
-        echo "##vso[task.setvariable variable=acrLoginServer;isOutput=true]$ACR_LOGIN_SERVER"
-
+    
+    - task: AzureCLI@2
       displayName: Get Terraform Outputs
-      workingDirectory: $(Build.SourcesDirectory)/Terraform
-      name: terraformOutputs
+      inputs:
+        azureSubscription: $(azureServiceConnection)
+        scriptType: bash
+        scriptLocation: inlineScript
+        workingDirectory: $(Build.SourcesDirectory)/Terraform
+        inlineScript: |
+          APP_NAME=$(terraform output -raw app_name)
+          ACR_NAME=$(terraform output -raw acr_name)
+          ACR_LOGIN_SERVER=$(terraform output -raw acr_login_server)
+
+          echo "App Service: $APP_NAME"
+          echo "ACR: $ACR_NAME"
+          echo "ACR Login Server: $ACR_LOGIN_SERVER"
+
+          echo "##vso[task.setvariable variable=appName;isOutput=true]$APP_NAME"
+          echo "##vso[task.setvariable variable=acrName;isOutput=true]$ACR_NAME"
+          echo "##vso[task.setvariable variable=acrLoginServer;isOutput=true]$ACR_LOGIN_SERVER"
+    name: terraformOutputs
 
 
 # ============================================================
