@@ -10,7 +10,7 @@ resources:
 
 variables:
   # Azure DevOps service connections
-  #dockerRegistryServiceConnection: 'c58dbaac-1a00-41e2-b6e9-68f8542fc5bc'
+  dockerRegistryServiceConnection: 'c5a82748-0560-4dc7-b516-cfb7886a3951'
   azureServiceConnection: 'myapp-azure-connection'
 
   # Docker
